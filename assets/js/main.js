@@ -2,7 +2,14 @@
   const S = window.SITE, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
-  if (S.draft) document.body.prepend(el("p", "draft", document.documentElement.lang === "fr" ? "Version provisoire, en attente de l’approbation de la yéchiva" : "טיוטה לעיון, טרם אושרה על ידי הישיבה"));
+  if (S.draft) document.body.prepend(el("p", "draft", document.documentElement.lang === "fr" ? "Version provisoire, non approuvée" : "טיוטה לעיון, טרם אושרה על ידי הישיבה"));
+
+  // סגירת בורר השפה בלחיצה מחוץ לו או ב־Escape
+  const lang = $(".lang");
+  if (lang) {
+    document.addEventListener("click", e => { if (!lang.contains(e.target)) lang.open = false; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && lang.open) { lang.open = false; $("summary", lang).focus(); } });
+  }
 
   // תפריט בנייד
   const btn = $(".menu-btn"), nav = $("#nav");

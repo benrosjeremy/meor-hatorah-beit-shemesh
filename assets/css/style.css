@@ -163,3 +163,15 @@ h1,h2,h3,.brand,.verse,.time b,.sum,.daf .gem,.daf .per b,.kicker,.young,.gate .
 .gate .nesi,.gate .zich{color:var(--ink)}
 .gate .btn.alt{background:#fff}
 @media(max-width:680px){.shaar{padding-inline:22px}}
+/* בורר שפה: באותו מקום בשתי השפות */
+.top{position:relative;z-index:6;padding-block:0}.top .in{position:relative;min-height:42px;padding-left:124px}
+.lang{position:absolute;left:0;top:5px;font-size:14px;line-height:1.4}
+.lang summary{display:flex;align-items:center;gap:8px;width:112px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--blue);cursor:pointer;list-style:none}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";margin-left:auto;width:6px;height:6px;border:solid var(--gold-ink);border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.lang[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.lang div{position:absolute;left:0;top:38px;width:140px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #2b3f6b1f}
+.top .lang a{display:flex;align-items:center;gap:9px;margin:0;padding:9px 10px;border-radius:8px;color:var(--blue);text-decoration:none}
+.top .lang a:hover,.top .lang a[aria-current]{background:var(--stone)}
+@media(max-width:520px){.top{padding-inline:10px;font-size:12px}.top .in{padding-left:108px;gap:4px 8px}.lang summary{width:102px;gap:6px;padding:0 9px}#luach{white-space:nowrap}}
+@media(max-width:360px){#luach{white-space:normal}}
