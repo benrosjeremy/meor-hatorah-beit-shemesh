@@ -156,22 +156,10 @@ h1,h2,h3,.brand,.verse,.time b,.sum,.daf .gem,.daf .per b,.kicker,.young,.gate .
 .photo{margin:0}.photo img{width:100%;height:min(58vh,560px);object-fit:cover}.photo figcaption{margin:0;padding:6px max(5vw,20px);font-size:13px;text-align:center}
 .news article img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:14px}
 @media(max-width:680px){.photo img{height:260px}}
-/* תמונת רקע דהויה מאחורי השער */
-.shaar{background:linear-gradient(#fbf9f3b8,#fbf9f3a8 55%,#fff),url(../gallery/v1.jpg) center 40%/cover}
-.shaar::before{opacity:.6}
-.gate{background:#fffffff0}
-@media(max-width:680px){.shaar{padding:96px 30px 40px}}
-/* תמונת הריקודים מאחורי שער שקוף */
-.shaar{background:linear-gradient(#fbf9f340,#fbf9f340 75%,#fff),url(../gallery/e01.jpg) center 45%/cover}
+/* דף הבית: הכתב במרכז, ותמונה דהויה מאחוריו */
+.shaar{background:linear-gradient(#ffffffc7,#ffffffc7 80%,#fff),url(../gallery/e01.jpg) center 40%/cover}
 .shaar::before{display:none}
-.gate{background:#ffffffb8}
+.gate{background:#ffffffa6}
 .gate .nesi,.gate .zich{color:var(--ink)}
-.gate h1,.gate p{text-shadow:0 0 10px #fff,0 0 4px #fff}
-/* הבלטת תמונת הרקע: שער שקוף יותר, ובנייד התמונה מופיעה בשלמותה מעל השער */
-.shaar{background:linear-gradient(#fff0,#fff0 85%,#fff),url(../gallery/e01.jpg) center 45%/cover}
-.gate{background:#ffffff99}
-.gate h1,.gate p{text-shadow:0 0 12px #fff,0 0 6px #fff,0 0 2px #fff}
-@media(max-width:680px){
-.shaar{padding:250px 14px 26px;background:linear-gradient(#0000 230px,#fff 300px),url(../gallery/e01.jpg) center top/auto 300px no-repeat,#fff}
-.gate{padding-top:64px;margin-inline:8px}}
 .gate .btn.alt{background:#fff}
+@media(max-width:680px){.shaar{padding-inline:22px}}
