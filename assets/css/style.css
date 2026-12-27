@@ -201,3 +201,16 @@ body{font-size:19.5px;line-height:1.65}
 .lang{font-size:16px}.lang a[lang=he],.lang summary span[lang=he]{font-family:Drug,Frank,serif;font-size:17px}
 .top{font-size:15.5px}.nesi{font-size:18px}
 @media(max-width:520px){.top{font-size:13px}.lang{font-size:15px}}
+/* תחתית: ממורכזת, כמו הכותרת */
+footer{padding:44px max(5vw,20px) 26px;text-align:center;background:linear-gradient(#fbf9f3,#f6f4ee)}
+footer .in{display:flex;flex-direction:column;align-items:center;gap:20px}
+footer .in>:first-child{display:flex;flex-direction:column;align-items:center}
+footer .brand{flex-direction:column;gap:6px;text-align:center}footer .brand img{width:92px;height:58px}
+footer .in>:first-child p{margin:6px 0 0!important;font-size:16px;color:var(--soft)}
+footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;width:100%;padding:14px 0;border-block:1px solid #cdb06e66}
+footer li{position:relative}footer li+li::before{content:"";position:absolute;inset-inline-start:-18px;top:calc(50% - 3px);width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+footer li a{font:500 18px/1.4 Drug,Frank,serif;text-decoration:none;padding:5px 0;border-bottom:1px solid transparent}
+footer li a:hover{border-color:var(--gold)}
+.fc{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}.fc>span:has(.soon){display:none}
+footer .end{border:0;padding:0;font-size:14px;color:var(--soft)}
+@media(max-width:680px){footer ul{display:grid;grid-template-columns:1fr 1fr;gap:4px}footer li+li::before{display:none}footer li:last-child:nth-child(odd){grid-column:1/-1}}
