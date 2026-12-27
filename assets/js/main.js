@@ -5,14 +5,31 @@
   // תפריט בנייד
   const btn = $(".menu-btn"), nav = $("#nav");
   const setMenu = open => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
-  btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); } });
+  if (btn) btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  document.addEventListener("keydown", e => { if (btn && e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); } });
+
+  // תאריך עברי ופרשת השבוע, לפי שעון ישראל (התאריך מתחלף בחצות ולא בשקיעה)
+  const gem = n => {
+    const L = [[400, "ת"], [300, "ש"], [200, "ר"], [100, "ק"], [90, "צ"], [80, "פ"], [70, "ע"], [60, "ס"], [50, "נ"], [40, "מ"], [30, "ל"], [20, "כ"], [10, "י"], [9, "ט"], [8, "ח"], [7, "ז"], [6, "ו"], [5, "ה"], [4, "ד"], [3, "ג"], [2, "ב"], [1, "א"]];
+    let s = "";
+    for (const [v, l] of L) while (n >= v) { if (n === 15) { s += "טו"; n = 0; break; } if (n === 16) { s += "טז"; n = 0; break; } s += l; n -= v; }
+    return s.length > 1 ? s.slice(0, -1) + "״" + s.slice(-1) : s + "׳";
+  };
+  const luach = $("#luach");
+  if (luach) try {
+    const now = new Date(), tz = "Asia/Jerusalem";
+    const part = (o, k) => new Intl.DateTimeFormat("he-IL-u-ca-hebrew-nu-latn", { timeZone: tz, day: "numeric", month: "long", year: "numeric", weekday: "long", ...o }).formatToParts(now).find(x => x.type === k).value;
+    const iso = new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(now), d = new Date(iso + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + 6 - d.getUTCDay());
+    const par = (window.PARASHA || {})[d.toISOString().slice(0, 10)];
+    luach.textContent = `${part({}, "weekday")}, ${gem(+part({}, "day"))} ב${part({}, "month").replace(/^ב/, "")} ${gem(+part({}, "year") % 1000)}${par ? " · " + par : ""}`;
+  } catch { luach.textContent = ""; }
 
   // פרטי קשר
   const c = S.contact, link = { phone: v => "tel:" + v.replace(/[^\d+]/g, ""), email: v => "mailto:" + v, whatsapp: v => "https://wa.me/" + v };
   $$("[data-contact]").forEach(n => {
     const k = n.dataset.contact, v = c[k];
-    if (!v) { n.textContent = "יעודכן בקרוב"; n.classList.add("soon"); return; }
+    if (!v) { n.textContent = document.documentElement.lang === "fr" ? "à venir" : "יעודכן בקרוב"; n.classList.add("soon"); return; }
     if (!link[k]) { n.textContent = v; return; }
     const a = el("a", "", k === "whatsapp" ? "שליחת הודעה" : v); a.href = link[k](v); if (k !== "whatsapp") a.dir = "ltr"; n.replaceChildren(a);
   });
@@ -42,6 +59,17 @@
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   }
 
+  // רישום: האתר אינו שומר פרטים. הטופס פותח הודעה מוכנה בוואטסאפ או בדוא״ל של המזכירות.
+  const reg = $("#reg-form");
+  if (reg) {
+    if (!c.whatsapp && !c.email) { $("#reg-go").disabled = true; $("#reg-note").hidden = false; }
+    reg.addEventListener("submit", e => {
+      e.preventDefault();
+      const text = "בקשת רישום לישיבה\n" + $$("[name]", reg).filter(f => f.value).map(f => `${$(`label[for=${f.id}]`).textContent}: ${f.value}`).join("\n");
+      location.href = c.whatsapp ? link.whatsapp(c.whatsapp) + "?text=" + encodeURIComponent(text) : link.email(c.email) + "?subject=" + encodeURIComponent("רישום לישיבה") + "&body=" + encodeURIComponent(text);
+    });
+  }
+
   // תרומות
   const form = $("#donate-form");
   if (form) {
@@ -52,7 +80,7 @@
     });
     const upd = () => {
       const r = $("input[name=amount]:checked"), v = other.value || (r && r.value), m = $("input[name=freq]:checked").value;
-      sum.textContent = v ? `₪${Number(v).toLocaleString("he-IL")} ${m === "monthly" ? "בכל חודש" : "בתרומה חד־פעמית"}` : "נא לבחור סכום";
+      sum.textContent = v ? `${Number(v).toLocaleString("he-IL")} ₪ ${m === "monthly" ? "בכל חודש" : "בתרומה חד־פעמית"}` : "נא לבחור סכום";
     };
     other.addEventListener("input", () => { if (other.value) $$("input[name=amount]").forEach(r => r.checked = false); upd(); });
     form.addEventListener("change", e => { if (e.target.name === "amount") other.value = ""; upd(); });
