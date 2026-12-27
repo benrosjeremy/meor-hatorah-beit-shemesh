@@ -34,10 +34,17 @@
     luach.textContent = `${part({}, "weekday")}, ${gem(+part({}, "day"))} ב${part({}, "month").replace(/^ב/, "")} ${gem(+part({}, "year") % 1000)}${par ? " · " + par : ""}`;
   } catch { luach.textContent = ""; }
 
+  const say = (f, text) => {
+    let n = $(".demo-msg", f);
+    if (!n) { n = el("p", "note demo-msg"); n.setAttribute("role", "status"); f.append(n); }
+    n.textContent = text; n.scrollIntoView({ block: "nearest" });
+  };
+
   // פרטי קשר
   const c = S.contact, link = { phone: v => "tel:" + v.replace(/[^\d+]/g, ""), email: v => "mailto:" + v, whatsapp: v => "https://wa.me/" + v };
   $$("[data-contact]").forEach(n => {
     const k = n.dataset.contact, v = c[k];
+    if (S.demo) { n.textContent = `${S.demoContact[k]} (${document.documentElement.lang === "fr" ? "exemple" : "לדוגמה"})`; return; }
     if (!v) { n.textContent = document.documentElement.lang === "fr" ? "à venir" : "יעודכן בקרוב"; n.classList.add("soon"); return; }
     if (!link[k]) { n.textContent = v; return; }
     const a = el("a", "", k === "whatsapp" ? "שליחת הודעה" : v); a.href = link[k](v); if (k !== "whatsapp") a.dir = "ltr"; n.replaceChildren(a);
@@ -71,9 +78,10 @@
   // רישום: האתר אינו שומר פרטים. הטופס פותח הודעה מוכנה בוואטסאפ או בדוא״ל של המזכירות.
   const reg = $("#reg-form");
   if (reg) {
-    if (!c.whatsapp && !c.email) { $("#reg-go").disabled = true; $("#reg-note").hidden = false; }
+    if (!S.demo && !c.whatsapp && !c.email) { $("#reg-go").disabled = true; $("#reg-note").hidden = false; }
     reg.addEventListener("submit", e => {
       e.preventDefault();
+      if (S.demo) return say(reg, "הדגמה: הטופס מולא בהצלחה. באתר האמיתי הוא יישלח למזכירות, וכאן לא נשלח ולא נשמר דבר.");
       const text = "בקשת רישום לישיבה\n" + $$("[name]", reg).filter(f => f.value).map(f => `${$(`label[for=${f.id}]`).textContent}: ${f.value}`).join("\n");
       location.href = c.whatsapp ? link.whatsapp(c.whatsapp) + "?text=" + encodeURIComponent(text) : link.email(c.email) + "?subject=" + encodeURIComponent("רישום לישיבה") + "&body=" + encodeURIComponent(text);
     });
@@ -93,9 +101,9 @@
     };
     other.addEventListener("input", () => { if (other.value) $$("input[name=amount]").forEach(r => r.checked = false); upd(); });
     form.addEventListener("change", e => { if (e.target.name === "amount") other.value = ""; upd(); });
-    form.addEventListener("submit", e => { e.preventDefault(); if (d.url) window.open(d.url, "_blank", "noopener"); });
+    form.addEventListener("submit", e => { e.preventDefault(); if (S.demo) return say(form, "הדגמה: כאן ייפתח עמוד התשלום המאובטח של הישיבה. לא בוצע חיוב ולא נשלח דבר."); if (d.url) window.open(d.url, "_blank", "noopener"); });
     upd();
-    if (!d.url) { go.disabled = true; $("#demo-note").hidden = false; } else $("#pay-note").hidden = false;
+    if (S.demo) $("#demo-note").hidden = false; else if (!d.url) { go.disabled = true; $("#demo-note").hidden = false; } else $("#pay-note").hidden = false;
     const b = d.bank;
     if (b.account) $("#bank").textContent = `${b.name}, סניף ${b.branch}, חשבון ${b.account}, על שם ${b.owner}`;
     if (d.taxNote) { $("#tax").textContent = d.taxNote; $("#tax").hidden = false; }
