@@ -29,7 +29,17 @@ window.SITE = {
   //   { type: "video",   src: "assets/gallery/kenes.mp4", caption: "כנס היסוד" },
   //   { type: "youtube", id: "XXXXXXXXXXX", caption: "שיעור כללי" },
   // כל עוד הרשימה ריקה מוצגות מסגרות לדוגמה.
-  gallery: [],
+  gallery: [
+    { type: "image", src: "assets/gallery/v1.jpg", caption: "היכל בית המדרש, אלול תשפ״ו" },
+    { type: "image", src: "assets/gallery/v2.jpg", caption: "ביקור הגר״ד כהן, אלול תשפ״ו" },
+    { type: "image", src: "assets/gallery/e28.jpg", caption: "כנס היסוד, ניסן תשפ״ג" },
+    { type: "image", src: "assets/gallery/e04.jpg", caption: "במעונו של מרן הגרי״ג אדלשטיין זצוק״ל" },
+    { type: "image", src: "assets/gallery/e39.jpg", caption: "ריקודים בכנס היסוד" },
+    { type: "image", src: "assets/gallery/e38.jpg", caption: "נושאים דברים בכנס היסוד" },
+    { type: "image", src: "assets/gallery/e26.jpg", caption: "הקהל בכנס היסוד" },
+    { type: "image", src: "assets/gallery/e30.jpg", caption: "שולחן הכבוד בכנס היסוד" },
+    { type: "image", src: "assets/gallery/e01.jpg", caption: "שמחה של תורה" }
+  ],
   galleryExamples: [
     "היכל בית המדרש", "שיעור כללי", "כנס היסוד, ניסן תשפ״ג",
     "ביקור גדולי ישראל", "חדרי השיעורים", "הפנימייה"
