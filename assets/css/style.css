@@ -157,9 +157,9 @@ h1,h2,h3,.brand,.verse,.time b,.sum,.daf .gem,.daf .per b,.kicker,.young,.gate .
 .news article img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:14px}
 @media(max-width:680px){.photo img{height:260px}}
 /* דף הבית: הכתב במרכז, ותמונה דהויה מאחוריו */
-.shaar{background:linear-gradient(#ffffffc7,#ffffffc7 80%,#fff),url(../gallery/e01.jpg) center 40%/cover}
+.shaar{background:linear-gradient(#ffffffa8,#ffffffa8 80%,#fff),url(../gallery/e01.jpg) center 40%/cover}
 .shaar::before{display:none}
-.gate{background:#ffffffa6}
+.gate{background:#ffffff99}
 .gate .nesi,.gate .zich{color:var(--ink)}
 .gate .btn.alt{background:#fff}
 @media(max-width:680px){.shaar{padding-inline:22px}}
