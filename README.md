@@ -32,6 +32,6 @@
 
 בהגדרות הריפו, תחת Settings ← Pages ← Source, בוחרים GitHub Actions. מכאן כל עדכון של `main` מתפרסם לבד, דרך `.github/workflows/pages.yml`. בחשבון חינמי הריפו צריך להיות ציבורי.
 
-הגופנים (Keter YG, Frank Ruhl Libre ו־Assistant) הם ברישיון חופשי, והרישיונות בתיקייה `assets/fonts`. Keter YG הוא מפרויקט Culmus.
+הגופנים (Frank Ruhl Libre ו־Assistant) הם ברישיון חופשי, והרישיונות בתיקייה `assets/fonts`.
 
 </div>
