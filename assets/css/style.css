@@ -118,3 +118,31 @@ header :focus-visible,.top :focus-visible,.shaar :focus-visible,.wine :focus-vis
 @media(max-width:1060px){header nav{display:none;position:absolute;inset-inline:0;top:100%;background:var(--blue);border-bottom:3px double var(--gold);flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,20px) 20px}header nav.open{display:flex}
 nav a{padding:13px 0;border-bottom:1px solid #2c3f7c}nav a.btn{margin-top:16px}.menu-btn{background:transparent;color:#fff;border-color:var(--gold)}}
 @media(max-width:680px){.brand{font-size:19px;gap:9px}.brand img{width:56px;height:36px}.top{font-size:14px}.top .in{gap:4px 14px}header .in{gap:10px}[lang=fr] .brand{font-size:16px}[lang=fr] header .btn{padding:8px 14px;font-size:15px;white-space:nowrap}.gate{border-radius:180px 180px 8px 8px}.shaar{padding-inline:22px}.gate .btn{width:100%}}
+
+/* מראה עדין: רקע בהיר, קווים דקים, כתב קל */
+:root{--blue:#2b3f6b;--blue2:#4a5f8f;--night:#f6f4ee;--gold:#cdb06e;--gold-ink:#7a6233;--ink:#2d3140;--soft:#666b7a;--stone:#fbfaf6;--line:#ebe4d2}
+h1,h2,h3,.brand,.verse,.time b,.sum,.daf .gem,.daf .per b,.kicker,.young,.gate .sub,.nesi span{font-weight:500}
+.top{color:var(--soft);border-bottom:1px solid var(--line);font-size:14px}.top a{color:var(--blue)}.top img{box-shadow:0 0 0 1px #0002}
+header{background:#fffffff2;border-bottom:1px solid var(--line)}
+.brand,.brand small,nav a{color:var(--blue)}.brand small{color:var(--gold-ink)}nav a:hover,nav a[aria-current]{color:var(--blue);border-width:1px;border-bottom-style:solid;border-color:var(--gold)}
+nav a{border-bottom-width:1px}
+.btn,nav a.btn,header .btn,header nav a.btn,footer .btn{min-height:46px;border-radius:40px;font-weight:500;font-size:17px}
+header .btn,header nav a.btn,footer .btn{background:transparent;border-color:var(--gold);color:var(--blue)}
+header .btn:hover,header nav a.btn:hover{background:var(--stone);color:var(--blue)}
+header :focus-visible,.top :focus-visible,.shaar :focus-visible,footer :focus-visible{outline-color:var(--gold-ink)}
+.shaar,.page{background:linear-gradient(#fbf9f3,#fff);color:var(--ink)}
+.shaar::before,.page::before{background:repeating-conic-gradient(from 0deg at 50% 50%,#cdb06e1c 0 .6deg,#0000 .6deg 6deg)}
+.shaar{padding-block:clamp(36px,6vw,76px)}
+.gate{background:#fff;border:1px solid var(--gold);box-shadow:0 0 0 9px #fff,0 0 0 10px #cdb06e80,0 24px 60px #2b3f6b0f}
+.gate h1{font-size:clamp(44px,7.5vw,86px);font-weight:500}.kicker{font-size:clamp(20px,2.4vw,25px)}.young{font-size:clamp(27px,4vw,40px)}
+.gate .sub{font-size:clamp(20px,2vw,24px)}.gate .btn.alt{border-color:var(--gold)}
+.page{border-bottom:1px solid var(--line)}.page p{color:var(--soft)}
+h2{font-size:clamp(27px,2.8vw,36px)}
+.wine{background:var(--stone);color:var(--ink);border-block:1px solid var(--line)}.wine h2,.wine a{color:var(--blue)}
+.wine .btn{background:var(--blue);border-color:var(--blue);color:#fff}.wine .btn:hover{background:var(--blue2);color:#fff}
+.verse+cite{color:var(--gold-ink)}
+.people>div{outline:0;border-color:#cdb06e99}
+.news article{border-top:1px solid var(--gold)}
+footer{color:var(--soft);border-top:1px solid var(--gold)}footer a,footer .brand{color:var(--blue)}footer .brand small,footer .soon{color:var(--gold-ink)}footer .end{border-color:var(--line)}
+@media(max-width:1060px){header nav{background:#fff;border-bottom:1px solid var(--line)}nav a{border-bottom-color:var(--line)}.menu-btn{color:var(--blue);border-color:var(--gold);border-radius:40px}}
+.draft{background:#f8f1dc;color:#7a6233;font-weight:500;font-size:14px;border-bottom:1px solid var(--line)}
