@@ -156,3 +156,8 @@ h1,h2,h3,.brand,.verse,.time b,.sum,.daf .gem,.daf .per b,.kicker,.young,.gate .
 .photo{margin:0}.photo img{width:100%;height:min(58vh,560px);object-fit:cover}.photo figcaption{margin:0;padding:6px max(5vw,20px);font-size:13px;text-align:center}
 .news article img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:14px}
 @media(max-width:680px){.photo img{height:260px}}
+/* תמונת רקע דהויה מאחורי השער */
+.shaar{background:linear-gradient(#fbf9f3b8,#fbf9f3a8 55%,#fff),url(../gallery/v1.jpg) center 40%/cover}
+.shaar::before{opacity:.6}
+.gate{background:#fffffff0}
+@media(max-width:680px){.shaar{padding:96px 30px 40px}}
