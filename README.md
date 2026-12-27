@@ -25,12 +25,13 @@
 - [ ] בדיקת התרגום לצרפתית וכתיב השמות
 - [ ] בדיקת המקורות בקטע ״המאור שבה״
 - [ ] פרטי קשר, קישור לסליקה ותמונות
+- [ ] שינוי `draft` ל־`false` ב־`assets/js/config.js`, כדי להסיר את פס הטיוטה
 - [ ] מחיקת השורה `<meta name="robots" content="noindex">` מכל העמודים, כדי שגוגל יציג את האתר
 
 ## פרסום ב־GitHub Pages
 
 בהגדרות הריפו: Settings ← Pages ← Deploy from a branch ← `main` ותיקייה `/ (root)`. בחשבון חינמי הריפו צריך להיות ציבורי.
 
-המקורות לתוכן מפורטים ב־`SOURCES.md`. הגופנים (Keter YG, Frank Ruhl Libre ו־Assistant) הם ברישיון חופשי, והרישיונות בתיקייה `assets/fonts`. Keter YG הוא מפרויקט Culmus.
+הגופנים (Keter YG, Frank Ruhl Libre ו־Assistant) הם ברישיון חופשי, והרישיונות בתיקייה `assets/fonts`. Keter YG הוא מפרויקט Culmus.
 
 </div>

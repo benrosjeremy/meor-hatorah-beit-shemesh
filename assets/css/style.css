@@ -21,6 +21,7 @@ a{color:var(--wine);text-underline-offset:4px}
 .stone{background:var(--stone)}
 .wine{background:var(--wine);color:#fff}.wine h2,.wine a{color:#fff}
 .skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:12px;top:12px;background:#fff;padding:10px;z-index:9}
+.draft{margin:0;max-width:none;padding:7px 16px;background:var(--gold);color:#2a1a08;text-align:center;font-weight:600;font-size:15px}
 .top{background:var(--wine);color:#f6e9dc;font-size:15px;padding:6px max(5vw,20px)}.top .in{display:flex;gap:4px 22px;align-items:center}.top a{color:#fff;margin-inline-start:auto;padding:3px 0}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px max(5vw,20px)}
 header .in{display:flex;align-items:center;justify-content:space-between;gap:20px}

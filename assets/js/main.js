@@ -2,6 +2,8 @@
   const S = window.SITE, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
+  if (S.draft) document.body.prepend(el("p", "draft", document.documentElement.lang === "fr" ? "Version provisoire, en attente de l’approbation de la yéchiva" : "טיוטה לעיון, טרם אושרה על ידי הישיבה"));
+
   // תפריט בנייד
   const btn = $(".menu-btn"), nav = $("#nav");
   const setMenu = open => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
