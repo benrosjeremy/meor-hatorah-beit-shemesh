@@ -161,3 +161,9 @@ h1,h2,h3,.brand,.verse,.time b,.sum,.daf .gem,.daf .per b,.kicker,.young,.gate .
 .shaar::before{opacity:.6}
 .gate{background:#fffffff0}
 @media(max-width:680px){.shaar{padding:96px 30px 40px}}
+/* תמונת הריקודים מאחורי שער שקוף */
+.shaar{background:linear-gradient(#fbf9f340,#fbf9f340 75%,#fff),url(../gallery/e01.jpg) center 45%/cover}
+.shaar::before{display:none}
+.gate{background:#ffffffb8}
+.gate .nesi,.gate .zich{color:var(--ink)}
+.gate h1,.gate p{text-shadow:0 0 10px #fff,0 0 4px #fff}
