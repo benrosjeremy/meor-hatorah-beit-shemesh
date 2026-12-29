@@ -137,3 +137,13 @@ header .in{justify-content:center;min-height:72px}
 .brand img{height:74px}
 .menu-btn{position:absolute;inset-inline-end:max(3vw,10px);top:50%;translate:0 -50%}
 }
+/* שלוש שפות: הפס העליון, בורר השפה וכפתור התפריט נשארים באותו מקום בכל שפה */
+html{scrollbar-gutter:stable}
+.top .in{white-space:nowrap;padding-left:140px}
+.lang summary{width:128px}.lang summary::after{margin-inline-start:auto}.lang div{width:128px}
+#luach{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1000px){.menu-btn{inset-inline-end:auto;left:max(3vw,10px)}}
+@media(max-width:520px){.top .in{padding-left:116px}.lang summary,.lang div{width:110px}}
+.top span[lang=he]{flex:none}
+dd{overflow-wrap:anywhere}
+@media(max-width:420px){#luach{display:none}dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border-top:0;padding-top:2px}}

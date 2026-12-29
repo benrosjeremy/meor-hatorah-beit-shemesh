@@ -1,8 +1,24 @@
 (() => {
   const S = window.SITE, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const L = document.documentElement.lang, BASE = document.documentElement.dataset.base || "";
+  const T = {
+    he: { draft: "טיוטה לעיון, טרם אושרה על ידי הישיבה", loc: "he-IL", ex: "לדוגמה", soon: "יעודכן בקרוב", send: "שליחת הודעה", open: "פתיחה: ", required: "נא למלא שדה זה",
+      regDemo: "הדגמה: הטופס מולא בהצלחה. באתר האמיתי הוא יישלח למזכירות, וכאן לא נשלח ולא נשמר דבר.", regText: "בקשת רישום לישיבה", regSubject: "רישום לישיבה",
+      donDemo: "הדגמה: כאן ייפתח עמוד התשלום המאובטח של הישיבה. לא בוצע חיוב ולא נשלח דבר.", monthly: "בכל חודש", once: "בתרומה חד־פעמית", choose: "נא לבחור סכום",
+      bank: b => `${b.name}, סניף ${b.branch}, חשבון ${b.account}, על שם ${b.owner}` },
+    fr: { draft: "Version provisoire, non approuvée", loc: "fr-FR", ex: "exemple", soon: "à venir", send: "Envoyer un message", open: "Agrandir : ", required: "Veuillez remplir ce champ",
+      regDemo: "Démonstration : le formulaire est bien rempli. Sur le site définitif il sera envoyé au secrétariat ; ici, rien n’est envoyé ni conservé.", regText: "Demande d’inscription à la yéchiva", regSubject: "Inscription à la yéchiva",
+      donDemo: "Démonstration : la page de paiement sécurisée s’ouvrira ici. Aucun montant n’a été prélevé et rien n’a été envoyé.", monthly: "par mois", once: "en don unique", choose: "Veuillez choisir un montant",
+      bank: b => `${b.name}, agence ${b.branch}, compte ${b.account}, au nom de ${b.owner}` },
+    en: { draft: "Draft for review, not yet approved", loc: "en-GB", ex: "sample", soon: "coming soon", send: "Send a message", open: "Enlarge: ", required: "Please fill in this field",
+      regDemo: "Demonstration: the form is complete. On the live site it will be sent to the office; here nothing is sent or stored.", regText: "Application to the Yeshiva", regSubject: "Yeshiva application",
+      donDemo: "Demonstration: the secure payment page will open here. No charge was made and nothing was sent.", monthly: "every month", once: "one-time", choose: "Please choose an amount",
+      bank: b => `${b.name}, branch ${b.branch}, account ${b.account}, in the name of ${b.owner}` }
+  }[L];
+  const tr = (o, k) => (o[L] && o[L][k]) || o[k];
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
-  if (S.draft) document.body.prepend(el("p", "draft", document.documentElement.lang === "fr" ? "Version provisoire, non approuvée" : "טיוטה לעיון, טרם אושרה על ידי הישיבה"));
+  if (S.draft) document.body.prepend(el("p", "draft", T.draft));
 
   // סגירת בורר השפה בלחיצה מחוץ לו או ב־Escape
   const lang = $(".lang");
@@ -27,11 +43,16 @@
   const luach = $("#luach");
   if (luach) try {
     const now = new Date(), tz = "Asia/Jerusalem";
-    const part = (o, k) => new Intl.DateTimeFormat("he-IL-u-ca-hebrew-nu-latn", { timeZone: tz, day: "numeric", month: "long", year: "numeric", weekday: "long", ...o }).formatToParts(now).find(x => x.type === k).value;
-    const iso = new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(now), d = new Date(iso + "T00:00:00Z");
-    d.setUTCDate(d.getUTCDate() + 6 - d.getUTCDay());
-    const par = (window.PARASHA || {})[d.toISOString().slice(0, 10)];
-    luach.textContent = `${part({}, "weekday")}, ${gem(+part({}, "day"))} ב${part({}, "month").replace(/^ב/, "")} ${gem(+part({}, "year") % 1000)}${par ? " · " + par : ""}`;
+    const part = (loc, k) => new Intl.DateTimeFormat(loc + "-u-ca-hebrew-nu-latn", { timeZone: tz, day: "numeric", month: "long", year: "numeric", weekday: "long" }).formatToParts(now).find(x => x.type === k).value;
+    if (L === "he") {
+      const iso = new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(now), d = new Date(iso + "T00:00:00Z");
+      d.setUTCDate(d.getUTCDate() + 6 - d.getUTCDay());
+      const par = (window.PARASHA || {})[d.toISOString().slice(0, 10)];
+      luach.textContent = `${part("he-IL", "weekday")}, ${gem(+part("he-IL", "day"))} ב${part("he-IL", "month").replace(/^ב/, "")} ${gem(+part("he-IL", "year") % 1000)}${par ? " · " + par : ""}`;
+    } else {
+      // שם החודש העברי בתעתיק אנגלי; ביום בשבוע בשפת העמוד
+      luach.textContent = `${part(T.loc, "weekday")} · ${part("en-GB", "day")} ${part("en-GB", "month")} ${part("en-GB", "year")}`;
+    }
   } catch { luach.textContent = ""; }
 
   const say = (f, text) => {
@@ -43,11 +64,11 @@
   // פרטי קשר
   const c = S.contact, link = { phone: v => "tel:" + v.replace(/[^\d+]/g, ""), email: v => "mailto:" + v, whatsapp: v => "https://wa.me/" + v };
   $$("[data-contact]").forEach(n => {
-    const k = n.dataset.contact, v = c[k];
-    if (S.demo) { n.textContent = `${S.demoContact[k]} (${document.documentElement.lang === "fr" ? "exemple" : "לדוגמה"})`; return; }
-    if (!v) { n.textContent = document.documentElement.lang === "fr" ? "à venir" : "יעודכן בקרוב"; n.classList.add("soon"); return; }
+    const k = n.dataset.contact, v = tr(c, k);
+    if (S.demo) { n.replaceChildren(el("bdi", "", tr(S.demoContact, k)), ` (${T.ex})`); return; }
+    if (!v) { n.textContent = T.soon; n.classList.add("soon"); return; }
     if (!link[k]) { n.textContent = v; return; }
-    const a = el("a", "", k === "whatsapp" ? "שליחת הודעה" : v); a.href = link[k](v); if (k !== "whatsapp") a.dir = "ltr"; n.replaceChildren(a);
+    const a = el("a", "", k === "whatsapp" ? T.send : v); a.href = link[k](v); if (k !== "whatsapp") a.dir = "ltr"; n.replaceChildren(a);
   });
 
   // גלריה
@@ -56,10 +77,11 @@
     const dlg = $("#lightbox"), stage = $("#stage");
     if (!S.gallery.length) {
       $("#gallery-note").hidden = false;
-      S.galleryExamples.forEach(t => { const f = el("figure", "ph"); f.append(el("div", "ph-frame"), el("figcaption", "", t)); grid.append(f); });
+      (S.galleryExamples[L] || S.galleryExamples).forEach(t => { const f = el("figure", "ph"); f.append(el("div", "ph-frame"), el("figcaption", "", t)); grid.append(f); });
     }
-    S.gallery.forEach(g => {
-      const f = el("figure"), b = el("button", "thumb"); b.type = "button"; b.setAttribute("aria-label", "פתיחה: " + g.caption);
+    S.gallery.forEach(item => {
+      const g = { ...item, caption: item[L] || item.caption, src: item.src && BASE + item.src };
+      const f = el("figure"), b = el("button", "thumb"); b.type = "button"; b.setAttribute("aria-label", T.open + g.caption);
       if (g.type === "image") { const i = el("img"); i.src = g.src; i.alt = g.caption; i.loading = "lazy"; b.append(i); }
       else b.append(el("span", "play", "▶"));
       b.addEventListener("click", () => {
@@ -79,11 +101,15 @@
   const reg = $("#reg-form");
   if (reg) {
     if (!S.demo && !c.whatsapp && !c.email) { $("#reg-go").disabled = true; $("#reg-note").hidden = false; }
+    $$("[required]", reg).forEach(f => {
+      f.addEventListener("invalid", () => f.setCustomValidity(f.value ? "" : T.required));
+      f.addEventListener("input", () => f.setCustomValidity(""));
+    });
     reg.addEventListener("submit", e => {
       e.preventDefault();
-      if (S.demo) return say(reg, "הדגמה: הטופס מולא בהצלחה. באתר האמיתי הוא יישלח למזכירות, וכאן לא נשלח ולא נשמר דבר.");
-      const text = "בקשת רישום לישיבה\n" + $$("[name]", reg).filter(f => f.value).map(f => `${$(`label[for=${f.id}]`).textContent}: ${f.value}`).join("\n");
-      location.href = c.whatsapp ? link.whatsapp(c.whatsapp) + "?text=" + encodeURIComponent(text) : link.email(c.email) + "?subject=" + encodeURIComponent("רישום לישיבה") + "&body=" + encodeURIComponent(text);
+      if (S.demo) return say(reg, T.regDemo);
+      const text = T.regText + "\n" + $$("[name]", reg).filter(f => f.value).map(f => `${$(`label[for=${f.id}]`).textContent}: ${f.value}`).join("\n");
+      location.href = c.whatsapp ? link.whatsapp(c.whatsapp) + "?text=" + encodeURIComponent(text) : link.email(c.email) + "?subject=" + encodeURIComponent(T.regSubject) + "&body=" + encodeURIComponent(text);
     });
   }
 
@@ -93,19 +119,27 @@
     const d = S.donate, box = $("#amounts"), other = $("#other"), go = $("#donate-go"), sum = $("#donate-sum");
     d.amounts.forEach((a, i) => {
       const l = el("label", "chip"), r = el("input"); r.type = "radio"; r.name = "amount"; r.value = a; r.checked = i === 1;
-      l.append(r, el("span", "", "₪" + a.toLocaleString("he-IL"))); box.append(l);
+      l.append(r, el("span", "", "₪" + a.toLocaleString(T.loc))); box.append(l);
     });
     const upd = () => {
       const r = $("input[name=amount]:checked"), v = other.value || (r && r.value), m = $("input[name=freq]:checked").value;
-      sum.textContent = v ? `${Number(v).toLocaleString("he-IL")} ₪ ${m === "monthly" ? "בכל חודש" : "בתרומה חד־פעמית"}` : "נא לבחור סכום";
+      sum.textContent = v ? `${Number(v).toLocaleString(T.loc)} ₪ ${m === "monthly" ? T.monthly : T.once}` : T.choose;
     };
     other.addEventListener("input", () => { if (other.value) $$("input[name=amount]").forEach(r => r.checked = false); upd(); });
     form.addEventListener("change", e => { if (e.target.name === "amount") other.value = ""; upd(); });
-    form.addEventListener("submit", e => { e.preventDefault(); if (S.demo) return say(form, "הדגמה: כאן ייפתח עמוד התשלום המאובטח של הישיבה. לא בוצע חיוב ולא נשלח דבר."); if (d.url) window.open(d.url, "_blank", "noopener"); });
+    form.addEventListener("submit", e => { e.preventDefault(); if (!d.url) return say(form, T.donDemo);
+      const u = new URL(d.url), v = other.value || $("input[name=amount]:checked")?.value, g = $("#target").value;
+      if (g) u.searchParams.set("groupe", g);
+      if (v) u.searchParams.set("Amount", v);
+      u.searchParams.set($("input[name=freq]:checked").value === "monthly" ? "KevaDefault" : "NormalDefault", "1");
+      if (L !== "he") u.searchParams.set("Language", "en");
+      // נדרים פלוס קורא רווח רק כ־%20
+      location.href = u.href.replace(/\+/g, "%20");
+    });
     upd();
-    if (S.demo) $("#demo-note").hidden = false; else if (!d.url) { go.disabled = true; $("#demo-note").hidden = false; } else $("#pay-note").hidden = false;
+    if (d.url) $("#pay-note").hidden = false; else { $("#demo-note").hidden = false; go.disabled = !S.demo; }
     const b = d.bank;
-    if (b.account) $("#bank").textContent = `${b.name}, סניף ${b.branch}, חשבון ${b.account}, על שם ${b.owner}`;
-    if (d.taxNote) { $("#tax").textContent = d.taxNote; $("#tax").hidden = false; }
+    if (b.account) $("#bank").textContent = T.bank(b);
+    if (d.taxNote) { $("#tax").textContent = tr(d, "taxNote"); $("#tax").hidden = false; }
   }
 })();
