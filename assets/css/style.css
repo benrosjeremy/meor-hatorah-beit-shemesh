@@ -123,3 +123,4 @@ header nav a.btn{background:#8a6428;border-color:#8a6428;color:#fff}header nav a
 .chip input:checked+span{background-color:#8a6428}
 footer{background:var(--tint)}
 .wide.mid{display:block;width:min(960px,calc(100% - 36px));height:auto;aspect-ratio:16/9;margin-inline:auto;border-radius:6px}
+.brand img{height:84px}footer .neve{width:250px}@media(max-width:1000px){.brand img{height:66px}}
