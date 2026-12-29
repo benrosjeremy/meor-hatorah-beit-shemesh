@@ -183,3 +183,6 @@ header{border-bottom:1px solid var(--gold)}
 .news article{border-top:1px solid var(--gold)}
 footer{background:linear-gradient(#fbf9f3,#f6f4ee)}
 @media(max-width:520px){.gate{border-radius:180px 180px 8px 8px}.gate .btn{width:100%}}
+.give{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px}.give>div{border-top:1px solid var(--gold);padding-top:18px;overflow-wrap:anywhere;font-size:17px}.give p[dir=ltr]{text-align:left}
+@media(max-width:860px){.give{grid-template-columns:1fr}}
+[data-contact] a{overflow-wrap:anywhere}

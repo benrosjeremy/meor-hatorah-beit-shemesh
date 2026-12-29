@@ -4,21 +4,23 @@
    ========================================================================== */
 window.SITE = {
   // הדגמה: מציג פרטים לדוגמה, ורישום ותרומה לא שולחים דבר. כשיש פרטים אמיתיים, למלא אותם ב־contact ולהחליף ל־false.
-  demo: true,
+  demo: false,
   demoContact: { phone: "02-555-0123", fax: "02-555-0124", email: "office@example.org", whatsapp: "050-555-0123", address: "רחוב לדוגמה 1, בית שמש", hours: "ימים א׳ עד ה׳, 9:00 עד 14:00",
     fr: { address: "1, rue Exemple, Beit Shemesh", hours: "Du dimanche au jeudi, de 9 h à 14 h" },
     en: { address: "1 Example Street, Beit Shemesh", hours: "Sunday to Thursday, 9:00 to 14:00" } },
   // כל עוד true, מוצג בראש כל עמוד פס "טיוטה". אחרי אישור הישיבה לשנות ל־false.
   draft: true,
 
+  // הפרטים מהפרוספקט של המוסדות. שדה ריק מוסתר בתחתית העמוד.
   contact: {
-    phone: "",      // לדוגמה: "02-0000000"
+    phone: "+972 52-762-4446",
+    email: "a0527624446@gmail.com",
+    whatsapp: "972587624446",   // לכאן נשלחות גם בקשות הרישום
+    address: "נהר הירדן 106, רמת בית שמש",
     fax: "",
-    email: "",
-    whatsapp: "",   // מספר בינלאומי בלי + ובלי מקפים, לדוגמה: "972500000000"
-    address: "",    // רחוב ומספר, בית שמש
-    hours: "",      // שעות מענה במזכירות
-    // כתובת ושעות בצרפתית ובאנגלית, למשל: fr: { address: "...", hours: "..." }, en: { address: "...", hours: "..." }
+    hours: "",
+    fr: { address: "106, rue Nahar HaYarden, Ramat Beit Shemesh" },
+    en: { address: "106 Nahar HaYarden Street, Ramat Beit Shemesh" }
   },
 
   donate: {
