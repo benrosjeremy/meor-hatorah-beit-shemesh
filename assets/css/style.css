@@ -151,3 +151,10 @@ dd{overflow-wrap:anywhere}
 .intro .logo{width:220px}
 .cards a{position:relative}.cards img.badge{position:absolute;top:10px;inset-inline-start:10px;width:92px;aspect-ratio:auto;margin:0;border-radius:0;filter:drop-shadow(0 2px 6px #0006)}
 @media(max-width:520px){.intro .logo{width:190px}}
+/* הכתב של הגרסה הראשונה: כתר לכותרות, Assistant לטקסט */
+@font-face{font-family:Keter;src:url(../fonts/keter-yg-bold.woff2) format("woff2");font-display:swap;unicode-range:U+0590-05FF,U+0020,U+002C,U+002E,U+003A,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assist;src:url(../fonts/assistant-hebrew-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assist;src:url(../fonts/assistant-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0152-0153,U+2000-200B,U+2011-206F}
+body{font-family:Assist,Arial,sans-serif;font-size:18px}
+h1,h2,h3,.stats b,.time b,.sum,.intro .sub,.lead{font-family:Keter,Frank,"Times New Roman",serif;font-weight:400}
+html:not([lang=he]) :is(h1,h2,h3,.stats b,.time b,.sum,.intro .sub,.lead){font-family:Frank,Georgia,serif;font-weight:500}
