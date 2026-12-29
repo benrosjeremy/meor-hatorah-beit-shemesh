@@ -124,3 +124,16 @@ header nav a.btn{background:#8a6428;border-color:#8a6428;color:#fff}header nav a
 footer{background:var(--tint)}
 .wide.mid{display:block;width:min(960px,calc(100% - 36px));height:auto;aspect-ratio:16/9;margin-inline:auto;border-radius:6px}
 .brand img{height:84px}footer .neve{width:250px}@media(max-width:1000px){.brand img{height:66px}}
+/* כותרת: לוגו במרכז, טאבים מתחתיו */
+.brand img{height:104px}
+@media(min-width:1001px){
+header{top:-117px;padding-block:12px 0}
+header .in{flex-direction:column;gap:6px}
+header nav{width:100%;justify-content:center;gap:38px;min-height:58px;border-top:1px solid var(--line)}
+header nav a.btn{min-height:38px;padding:2px 26px}
+}
+@media(max-width:1000px){
+header .in{justify-content:center;min-height:72px}
+.brand img{height:74px}
+.menu-btn{position:absolute;inset-inline-end:max(3vw,10px);top:50%;translate:0 -50%}
+}
