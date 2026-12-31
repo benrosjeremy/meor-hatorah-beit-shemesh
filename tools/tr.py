@@ -31,7 +31,7 @@ Avec la construction de Ramat Beit Shemesh A, Rabbi Amram Abitan zatsal et ses f
 Les débuts|The beginning
 Un beit midrach le vendredi pour les hommes qui travaillent, un kollel du soir pour les avrekhim, une synagogue et un beit midrach pour la communauté, dans des locaux provisoires.|A Friday beit midrash for working men, an evening kollel for avreichim, and a shul and beit midrash for the community, in temporary premises.
 Kollel à plein temps|Full-day kollel
-Avec l’essor de la population, Rabbi Amram zatsal crée un kollel à plein temps pour des avrekhim nouveaux immigrants.|As the community grew, Rabbi Amram zt”l established a full-day kollel for avreichim who had made aliyah.
+Avec l’essor de la population, Rabbi Amram zatsal crée un kollel à plein temps pour des avrekhim en quête d’élévation spirituelle.|As the community grew, Rabbi Amram zt”l established a full-day kollel for avreichim striving for spiritual growth.
 Le bâtiment|The building
 Après des années d’efforts, un vaste bâtiment est construit et réunit toutes les activités des institutions.|After years of work, a spacious building was erected, bringing all the activities together.
 2023|2023
@@ -118,7 +118,7 @@ Le kollel Nichmat Amram des institutions Névé Asher, Beit Shemesh.|Kollel Nish
 Institutions Névé Asher · Beit Shemesh|Neve Asher Institutions · Beit Shemesh
 Les avrekhim du kollel à l’étude|The kollel’s avreichim learning
 Un monde de Torah, du matin au soir.|A world of Torah, from morning to evening.
-Le monde des kollelim à Névé Asher a commencé par un kollel du soir pour d’excellents avrekhim. Avec l’essor de la population, Rabbi Amram Abitan zatsal a fondé un kollel à plein temps pour des avrekhim nouveaux immigrants.|Kollel learning at Neve Asher began with an evening kollel for outstanding avreichim. As the community grew, Rabbi Amram Avitan zt”l founded a full-day kollel for avreichim who had made aliyah.
+Le monde des kollelim à Névé Asher a commencé par un kollel du soir pour d’excellents avrekhim. Avec l’essor de la population, Rabbi Amram Abitan zatsal a fondé un kollel à plein temps pour des avrekhim en quête d’élévation spirituelle.|Kollel learning at Neve Asher began with an evening kollel for outstanding avreichim. As the community grew, Rabbi Amram Avitan zt”l founded a full-day kollel for avreichim striving for spiritual growth.
 Les sédarim|Study sessions
 Les heures présentées ici sont des exemples.|The hours shown here are samples.
 Premier séder|First seder

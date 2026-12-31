@@ -206,4 +206,4 @@ body.yp header{position:relative;top:0}.yp{scroll-padding-top:70px}html:has(body
 .ylinks{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px}
 .ydon{display:block;text-align:center;margin-top:20px;background:var(--blue);color:#fff;border-radius:12px;padding:13px;text-decoration:none;font:500 20px/1.5 Drug,Frank,serif}
 .ydock{display:none}
-@media(max-width:760px){.ydock{display:flex;gap:8px;position:fixed;bottom:0;inset-inline:0;z-index:4;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.ydock a{flex:1}.ydock a.main{flex:2}body.yp{padding-bottom:72px}.ytoc a{font-size:16px;padding:4px 8px}}
+@media(max-width:760px){.ydock{display:flex;gap:8px;position:fixed;bottom:0;inset-inline:0;z-index:4;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.ydock a{flex:1 0 auto;padding-inline:8px;display:grid;place-items:center}.ydock a.main{flex:3 1 0}.ydock a:not(:lang(he)){font-size:16px;line-height:1.35}.ydock a:not(.main):not(:lang(he)){flex-grow:0}body.yp{padding-bottom:72px}.ytoc a{font-size:16px;padding:4px 8px}}
