@@ -20,21 +20,21 @@ for lg in ['fr','en']:
     for p in PAGES:
         h=open(f'{R}/{p}.html').read()
         h=re.sub(r'<!-- טיוטה.*?-->','<!-- Draft: remove the next line once the site is approved -->',h)
-        h=re.sub(r'<div class="top".*?</div></div>(?=\s*<header>)',lambda m:top.bar(p+'.html',lg),h,flags=re.S)
+        h=re.sub(r'<details class="lang".*?</details>',lambda m:top.bar(p+'.html',lg),h,flags=re.S)
         h=h.replace('<html lang="he" dir="rtl">',f'<html lang="{lg}" dir="ltr" data-base="../">')
         def text(t):
             k=t.strip()
             if not re.search('[א-ת]',k): return t
             v=D[lg][k]; a=t[:len(t)-len(t.lstrip())]; b=t[len(t.rstrip()):]
             return a+v+b
-        head,sep,rest=h.partition('<div class="top"'); bar,sep2,rest=rest.partition('<header>')
+        head,sep,rest=h.partition('<details class="lang"'); bar,sep2,rest=rest.partition('</details>')
         def tr(s):
             s=re.sub(r'((?:alt|aria-label|content|placeholder)=")([^"]*)"',lambda m:m[1]+text(m[2]).replace('"','&quot;')+'"',s)
             return re.sub(r'>([^<>]+)<',lambda m:'>'+text(m[1])+'<',s)
         h=tr(head)+sep+bar+sep2+tr(rest)
         h=re.sub(r'((?:src|href)=")assets/',r'\1../assets/',h)
         h2=re.sub(r' value="[^"]*"','',h)
-        left=[x for x in re.findall(r'[^<>"]*[א-ת][^<>"]*',re.sub(r'<div class="top".*?</div></div>','',h2,flags=re.S)) if x.strip() and not x.startswith('http')]
+        left=[x for x in re.findall(r'[^<>"]*[א-ת][^<>"]*',re.sub(r'<details class="lang".*?</details>','',h2,flags=re.S)) if x.strip() and not x.startswith('http')]
         assert not left,(lg,p,left[:5])
         open(f'{R}/{lg}/{p}.html','w').write(h)
 # הכתובת הישנה של העמוד בצרפתית
