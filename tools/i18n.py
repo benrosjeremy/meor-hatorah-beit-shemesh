@@ -9,6 +9,10 @@ D['fr'].update({'בחירה בעמוד התשלום':'Choisir sur la page de pai
 D['en'].update({'בחירה בעמוד התשלום':'Choose on the payment page','לתרומה בנדרים פלוס':'Donate via Nedarim Plus','התשלום מתבצע בעמוד המאובטח של נדרים פלוס. היעד והסכום שבחרתם עוברים לשם.':'Payment is made on the secure Nedarim Plus page. Your chosen designation and amount are passed on to it.'})
 T2={'העברה בנקאית ותרומות מחו״ל': ('Virement bancaire et dons de l’étranger', 'Bank transfer and donations from abroad'), 'על שם העמותה:': ('Au nom de l’association :', 'In the name of the association:'), 'תורמים מצרפת': ('Donateurs de France', 'Donors in France'), 'תרומה באתר Allodons': ('Donner sur Allodons', 'Donate on Allodons'), 'יש לציין שהתרומה מיועדת למוסדות הרב אשר אביטן בבית שמש. קבלה (Cerfa) נשלחת ישירות.': ('À noter que ce don est destiné aux institutions du Rav Asher Abitan de Beit Shemesh. Un reçu Cerfa vous sera directement délivré.', 'Please note that the donation is for the institutions of Rav Asher Avitan of Beit Shemesh. A French tax receipt (Cerfa) is sent directly.'), 'תורמים מארצות הברית': ('Donateurs des États-Unis', 'Donors in the United States'), 'יש לציין שהתרומה מיועדת למוסדות הרב אשר אביטן בבית שמש.': ('À noter que ce don est destiné aux institutions du Rav Asher Abitan de Beit Shemesh.', 'Please note that the donation is for the institutions of Rabbi Asher Avitan of Beit Shemesh.')}
 for k,(f,e) in T2.items(): D['fr'][k]=f; D['en'][k]=e
+D['fr']['הבקשה נפתחת כהודעת דוא״ל למזכירות, ואינה נשמרת באתר. אפשר גם להתקשר.']='La demande s’ouvre comme un e-mail au secrétariat et n’est pas conservée sur le site. Vous pouvez aussi téléphoner.'
+D['en']['הבקשה נפתחת כהודעת דוא״ל למזכירות, ואינה נשמרת באתר. אפשר גם להתקשר.']='The application opens as an email to the office and is not stored on the site. You can also call.'
+for _l in open(S+'/tr_yp.txt').read().split('\n'):
+    _h,_f,_e=_l.split('|'); D['fr'][_h]=_f; D['en'][_h]=_e
 PAGES=['index','yeshiva','beit-knesset','kollel','donate','contact','register','gallery','meor-hatorah']
 import top
 for lg in ['fr','en']:

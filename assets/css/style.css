@@ -186,3 +186,24 @@ footer{background:linear-gradient(#fbf9f3,#f6f4ee)}
 .give{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px}.give>div{border-top:1px solid var(--gold);padding-top:18px;overflow-wrap:anywhere;font-size:17px}.give p[dir=ltr]{text-align:left}
 @media(max-width:860px){.give{grid-template-columns:1fr}}
 [data-contact] a{overflow-wrap:anywhere}
+/* דף הישיבה */
+body.yp header{position:relative;top:0}.yp{scroll-padding-top:70px}html:has(body.yp){scroll-padding-top:70px}
+.yhero{text-align:center;padding:36px 20px 42px;background:linear-gradient(#ffffffc4,#ffffffd6 70%,#fff),url(../gallery/shavuot.jpg) center/cover}
+.yhero .logo{width:150px;margin:0 auto 12px}.yhero h1{font-family:Stam,Frank,serif;font-weight:400;line-height:1.3}.yhero p{margin:6px auto 0}
+.yacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:440px;margin:22px auto 0}
+.yacts a,.ydock a{border:1px solid var(--gold);border-radius:12px;padding:9px 4px;background:#fff;color:var(--blue);text-align:center;text-decoration:none;font:500 18px/1.5 Drug,Frank,serif}
+.yacts a.main,.ydock a.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.yfacts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);text-align:center}.yfacts div{padding:16px 3px}.yfacts div+div{border-inline-start:1px solid var(--line)}
+.yfacts b{display:block;font:500 clamp(20px,5vw,30px)/1.3 Drug,Frank,serif;color:var(--blue)}.yfacts b:not(:lang(he)){font-family:Frank,serif}.yfacts span{font-size:14px;color:var(--soft);line-height:1.3;display:block}
+.ytoc{position:sticky;top:0;z-index:4;display:flex;flex-wrap:nowrap;justify-content:safe center;gap:6px;padding:10px 8px;margin:0;overflow-x:auto;background:#fffffff5;border-bottom:1px solid var(--line);width:auto}
+.ytoc a{padding:4px 11px;border:1px solid transparent;border-radius:30px;white-space:nowrap;font-size:17px}.ytoc a[aria-current]{border-color:var(--gold);background:var(--tint)}
+.ywrap{max-width:880px;margin:auto;padding:0 22px}.ych{padding:40px 0;border-bottom:1px solid var(--line)}.ych:last-child{border:0}
+.ysh{display:flex;align-items:center;gap:14px;margin-bottom:14px}.ysh h2{margin:0}
+.ysh i{flex:none;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;color:#9a7a2e;font:400 28px/1 Stam,Frank,serif}
+.ymore summary{cursor:pointer;width:max-content;color:var(--blue);font-weight:600;border-bottom:1px solid var(--gold);margin-bottom:14px}
+.ydaf{margin-top:22px;border:1px solid var(--line);background:var(--tint);border-radius:8px;padding:20px;text-align:center}.ydaf small{display:block;color:#9a7a2e;font-size:15px}.ydaf b{display:block;font:500 22px/1.6 Drug,Frank,serif;color:var(--blue)}.ydaf b:not(:lang(he)){font-family:Frank,serif}.ydaf hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.ygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}.yph{padding:0;border:0;background:none;cursor:pointer}.yph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.ylinks{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px}
+.ydon{display:block;text-align:center;margin-top:20px;background:var(--blue);color:#fff;border-radius:12px;padding:13px;text-decoration:none;font:500 20px/1.5 Drug,Frank,serif}
+.ydock{display:none}
+@media(max-width:760px){.ydock{display:flex;gap:8px;position:fixed;bottom:0;inset-inline:0;z-index:4;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.ydock a{flex:1}.ydock a.main{flex:2}body.yp{padding-bottom:72px}.ytoc a{font-size:16px;padding:4px 8px}}

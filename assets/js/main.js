@@ -71,6 +71,33 @@
     const a = el("a", "", k === "whatsapp" ? T.send : v); a.href = link[k](v); if (k !== "whatsapp") a.dir = "ltr"; n.replaceChildren(a);
   });
 
+  // תרומה ישירה למוסד, וחיוג למזכירות
+  $$("[data-give]").forEach(a => {
+    if (!S.donate.url) return;
+    const u = new URL(S.donate.url);
+    u.searchParams.set("groupe", S.donate.groups[a.dataset.give]);
+    if (L !== "he") u.searchParams.set("Language", "en");
+    a.href = u.href.replace(/\+/g, "%20");
+  });
+  $$("[data-call]").forEach(a => { if (c.phone) a.href = link.phone(c.phone); });
+
+  // הגדלת תמונה בדף הישיבה
+  $$(".yph").forEach(b => b.addEventListener("click", () => {
+    const i = el("img"), dlg = $("#lightbox"); i.src = BASE + b.dataset.full; i.alt = b.getAttribute("aria-label");
+    $("#stage").replaceChildren(i, el("p", "", i.alt)); dlg.showModal();
+  }));
+  if ($(".yph")) $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") e.target.close(); });
+
+  // סימון הפרק הנוכחי
+  const toc = $$(".ytoc a");
+  if (toc.length) {
+    const mark = () => {
+      let on = 0; $$(".ych").forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) on = i; });
+      toc.forEach((a, i) => i === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    };
+    addEventListener("scroll", mark, { passive: true }); mark();
+  }
+
   // גלריה
   const grid = $("#gallery");
   if (grid) {

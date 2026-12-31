@@ -28,6 +28,8 @@ window.SITE = {
     // אם השדה ריק, כפתור התרומה מוצג כדוגמה ואינו פעיל.
     url: "https://www.matara.pro/nedarimplus/online/?mosad=7013369",
     amounts: [100, 180, 360, 720, 1800],
+    // שמות היעדים כפי שהם מופיעים בנדרים פלוס, לכפתורי תרומה ישירה
+    groups: { yeshiva: "ישיבת מאור התורה לצעירים", shul: "בית כנסת נווה אשר", kollel: "כולל נווה אשר" },
     bank: { name: "", branch: "", account: "", owner: "" },
     taxNote: "מוכר לצרכי מס לפי סעיף 46",   // כפי שמופיע בעמוד נדרים פלוס של המוסדות
     fr: { taxNote: "Reçu reconnu fiscalement en Israël (article 46)" },
